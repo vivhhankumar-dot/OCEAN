@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Compile every Python file
+        run: python -m compileall -q ocean run_ocean.py
+      - name: Check the HUD JavaScript
+        shell: bash
+        run: for f in ocean/ui/*.js; do node --check "$f"; done
+      - name: No secrets or personal files committed
+        shell: bash
+        run: |
+          if git ls-files | grep -Ei '(^|/)(config\.json|google_client_secret\.json|token[^/]*\.json|hf_token\.txt|.*\.keystore|keystore\.txt)$'; then
+            echo "::error::personal / secret file committed"; exit 1; fi
+          if git grep -nIE 'AIza[0-9A-Za-z_-]{35}|GOCSPX-[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{36}' -- . ':!*.md'; then
+            echo "::error::looks like an API key / token in the code"; exit 1; fi

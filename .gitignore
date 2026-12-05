@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec
+
+# OCEAN keeps ALL personal data outside the repo (in %USERPROFILE%\.ocean). Never commit it.
+.ocean/
+config.json
+*.token.json
+token*.json
+google_client_secret.json
+client_secret*.json
+hf_token.txt
+*.env
+.env*
+
+# models downloaded by setup.ps1 / build.ps1
+ocean/assets/*_landmarker.task
+ocean/assets/yolo11n.onnx
+
+# phone app build + YOUR signing key
+phone-app/build/
+phone-app/*.apk
+phone-app/*.idsig
+phone-app/keystore.txt
+phone-app/*.keystore
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

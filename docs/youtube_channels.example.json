@@ -1,0 +1,14 @@
+{
+  "main": {
+    "name": "My main channel",
+    "token": "main.json",
+    "analytics": "main.json",
+    "aliases": ["mera channel", "my channel", "main", "my", "mine"]
+  },
+  "gaming": {
+    "name": "My gaming channel",
+    "token": "gaming.json",
+    "analytics": "gaming.json",
+    "aliases": ["gaming", "game wala"]
+  }
+}

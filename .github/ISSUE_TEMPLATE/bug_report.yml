@@ -1,0 +1,31 @@
+name: 🐞 Bug report
+description: Something in OCEAN doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you say / click, what did OCEAN do, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: The matching lines from %USERPROFILE%\.ocean\logs\ocean.log. Remove anything personal (emails, names, file names) before pasting.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: OCEAN version / commit
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run OCEAN?
+      options: [OCEAN.exe from Releases, Built myself (build.ps1), From source (run_ocean.py)]
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 23H2
