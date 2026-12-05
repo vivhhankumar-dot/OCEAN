@@ -1,0 +1,133 @@
+/* OCEAN · HOLO HUD theme (owner picked design C, 5 Dec 2026).
+   Cyan JARVIS-style HUD: dark teal grid, clipped-corner panels, mono labels, arc-reactor core (hud.js).
+   Loaded LAST — overrides style.css / v3.css / holo3.css / lock3.css. Every element id stays the same. */
+:root{--p1:#19e3ff;--p2:#5ef6ff;--p3:#0aa7c2;--ink:#d9fbff;--mut:#6fb6c4;--panel:rgba(2,26,34,.72);--line:rgba(25,227,255,.28);
+  --glow:0 0 16px rgba(25,227,255,.18);--ui:'Segoe UI',system-ui,sans-serif;--mono:Consolas,'Cascadia Mono','Courier New',monospace;
+  --cy:#19e3ff;--cy2:#5ef6ff;--dim:rgba(25,227,255,.12)}
+html,body{background:#01080c!important}
+#city-bg,#stage-btn,#hud,html body .v3 #avatar,html body .v3 #avatar.logo,html body .v3 #avatar.logo::before,html body .v3 #avatar.logo::after{display:none!important}
+
+html body #app.v3{grid-template-rows:64px minmax(0,1fr) 92px;color:var(--ink);
+  background:
+    radial-gradient(900px 620px at 50% 50%,rgba(0,140,170,.16),transparent 70%),
+    linear-gradient(rgba(25,227,255,.045) 1px,transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg,rgba(25,227,255,.045) 1px,transparent 1px) 0 0/40px 40px,
+    #01080c}
+html body #app.v3::before{inset:8px;border:1px solid rgba(25,227,255,.14);border-radius:4px;box-shadow:none}
+html body #app.v3::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.0) 0 2px,rgba(0,0,0,.12) 2px 3px);opacity:.35}
+
+/* ---------- title bar ---------- */
+html body .v3 #titlebar{padding:0 26px;position:relative}
+html body .v3 .flogo{width:34px;height:34px;background:none;border:0;box-shadow:none;filter:hue-rotate(-40deg) saturate(1.2)}
+html body .v3 .brand .name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 22px var(--mono);letter-spacing:.9em;
+  padding-left:.9em;color:#eaffff;text-shadow:0 0 10px rgba(25,227,255,.9),0 0 26px rgba(25,227,255,.45);pointer-events:none}
+html body .v3 .brand .ver{display:none}
+html body .v3 .brand .sub{font:600 10px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+html body .v3 .pill{background:rgba(2,26,34,.8);border:1px solid var(--line);border-radius:2px;font:700 10px var(--mono);letter-spacing:.22em;
+  color:var(--cy2);box-shadow:none;padding:6px 12px;text-transform:uppercase}
+html body .v3 .pill.ok .dot{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+html body .v3 #clock,html body .v3 .winbtns{border:1px solid var(--line);border-radius:2px;background:rgba(2,26,34,.8);font:600 12px var(--mono);color:var(--cy2);letter-spacing:.12em}
+html body .v3 .winbtns button{color:var(--cy2)}
+
+/* ---------- grid: icon rail · left panels · reactor · right panels ---------- */
+html body #v3grid{grid-template-columns:58px 330px minmax(0,1fr) 340px;gap:22px;padding:10px 30px 0}
+html body #side{background:none;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:6px 8px 6px 0;gap:4px}
+html body #side .nv{justify-content:center;padding:10px 0;border-radius:2px;color:var(--mut);position:relative}
+html body #side .nv span{display:none}
+html body #side .nv svg{width:21px;height:21px;stroke-width:1.5}
+html body #side .nv:hover{background:var(--dim);color:var(--cy2)}
+html body #side .nv.on{background:var(--dim);border:1px solid var(--line);box-shadow:0 0 12px rgba(25,227,255,.25);color:#eaffff}
+html body #side .nv.on::before{content:"";position:absolute;left:-1px;top:20%;bottom:20%;width:2px;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+html body #side .nv:hover::after{content:attr(data-page);position:absolute;left:110%;top:50%;transform:translateY(-50%);white-space:nowrap;
+  font:600 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cy2);background:#021a22;border:1px solid var(--line);padding:4px 8px;z-index:9}
+
+/* ---------- HUD panels: clipped corners, mono caps titles ---------- */
+html body .v3 .panel,html body .v3 #side + #pages .panel,html body .v3 .right .panel{
+  background:linear-gradient(180deg,rgba(3,34,44,.78),rgba(1,18,24,.78))!important;border:1px solid var(--line)!important;border-radius:0!important;
+  box-shadow:inset 0 0 24px rgba(25,227,255,.05)!important;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));position:relative;backdrop-filter:none!important}
+html body .v3 .panel::before{content:"";position:absolute;right:0;top:0;width:20px;height:20px;
+  background:linear-gradient(225deg,var(--cy) 0 1.5px,transparent 1.5px);opacity:.9;pointer-events:none}
+html body .v3 .panel::after{content:"";position:absolute;left:0;bottom:0;width:20px;height:20px;
+  background:linear-gradient(45deg,var(--cy) 0 1.5px,transparent 1.5px);opacity:.9;pointer-events:none}
+html body .v3 .panel h3,html body .v3 .panel h3 span{font:700 11px var(--mono)!important;letter-spacing:.32em!important;text-transform:uppercase;color:#eaffff!important;text-shadow:0 0 8px rgba(25,227,255,.5)}
+html body .v3 .panel h3{border-bottom:1px solid rgba(25,227,255,.12);padding-bottom:8px;margin-bottom:10px}
+html body .v3 .panel h3 em{font:600 10px var(--mono);letter-spacing:.2em;color:var(--cy);font-style:normal}
+html body .v3 .panel h3 svg.hi{stroke:var(--cy)!important;width:15px;height:15px}
+html body .v3 .panel,html body .v3 .panel li,html body .v3 .panel small,html body .v3 .panel b,html body .v3 .panel span{font-family:var(--mono)}
+
+/* core list + vision strip */
+html body .v3 .corelist li{font:500 12px var(--mono);color:var(--mut);border-bottom:1px dashed rgba(25,227,255,.1)}
+html body .v3 .corelist li::before{content:"▸ ";color:var(--cy)}
+html body .v3 .corelist li b{color:#eaffff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+html body .v3 .corelist li i{background:var(--cy)!important;box-shadow:0 0 6px var(--cy)!important}
+html body .v3 .vis{background:rgba(25,227,255,.05)!important;border:1px solid rgba(25,227,255,.16)!important;border-radius:0!important;font-family:var(--mono)}
+html body .v3 .vis em{color:var(--cy)!important;font-style:normal}
+
+/* gauges -> cyan */
+html body .v3 .gauge .val{stroke:var(--cy)!important;filter:drop-shadow(0 0 5px var(--cy))}
+html body .v3 .gauge .track{stroke:rgba(25,227,255,.1)!important}
+html body .v3 .gauge b{color:#eaffff!important;font-family:var(--mono)}
+html body .v3 .gauge small{color:var(--mut)!important;letter-spacing:.2em}
+html body .v3 .kv .bar{background:rgba(25,227,255,.1)!important;border-radius:0!important}
+html body .v3 .kv .bar i{background:var(--cy)!important;box-shadow:0 0 8px var(--cy);border-radius:0!important}
+
+/* buttons / tiles */
+html body .v3 .qa .dk,html body .v3 .tiles button,html body .v3 .btn{background:rgba(25,227,255,.05)!important;border:1px solid rgba(25,227,255,.22)!important;
+  border-radius:0!important;color:var(--cy2)!important;font:600 11px var(--mono)!important;letter-spacing:.08em;box-shadow:none!important}
+html body .v3 .qa .dk svg{stroke:var(--cy)!important}
+html body .v3 .qa .dk:hover,html body .v3 .tiles button:hover,html body .v3 .btn:hover{background:rgba(25,227,255,.14)!important;color:#fff!important;box-shadow:0 0 12px rgba(25,227,255,.3)!important}
+html body .v3 .wx-ico,html body .v3 .wx-place svg{stroke:var(--cy)!important}
+html body .v3 #wx-t{color:#eaffff;font-family:var(--mono)}
+
+/* chat / terminal log */
+html body .v3 #chat .msg,html body .v3 #chat > div{border-radius:0!important;font-family:var(--mono);font-size:12.5px}
+html body .v3 #ops li{font:500 11.5px var(--mono);color:var(--cy2)}
+
+/* ---------- centre: reactor canvas ---------- */
+html body .v3 .center{position:relative;justify-content:center}
+html body .v3 #core-wrap{width:100%;height:100%;position:relative}
+html body .v3 #core{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:none!important;mask:none!important}
+html body .v3 #core-label{position:absolute;left:0;right:0;bottom:2%;text-align:center}
+html body .v3 #state-text{font:700 13px var(--mono);letter-spacing:.55em;color:#eaffff;text-shadow:0 0 10px var(--cy)}
+html body .v3 #state-sub{font:500 11px var(--mono);letter-spacing:.12em;color:var(--mut);margin-top:6px}
+
+/* ---------- bottom: terminal command line ---------- */
+html body #micbar{grid-template-columns:44px 64px minmax(0,1fr) 64px 44px;grid-template-rows:1fr;padding:0 22%;gap:10px;align-items:center}
+html body #micbar::before{display:none}
+html body #micbar #wave-l{grid-column:2;grid-row:1;width:64px;height:30px}
+html body #micbar #wave-r{grid-column:4;grid-row:1;width:64px;height:30px}
+html body #micbar #btn-mic{grid-column:1;grid-row:1;width:44px;height:44px;border-radius:50%!important;background:rgba(25,227,255,.08)!important;
+  border:1px solid var(--cy)!important;box-shadow:0 0 14px rgba(25,227,255,.35)!important}
+html body #micbar #btn-mic svg{stroke:var(--cy2)!important;width:20px;height:20px}
+html body #micbar #btn-mic.on,html body #micbar #btn-mic.active{background:rgba(25,227,255,.25)!important;box-shadow:0 0 22px var(--cy)!important}
+html body #micbar #cmd{grid-column:3;grid-row:1;display:flex;align-items:center;height:46px;margin:0;width:100%;
+  background:rgba(2,26,34,.85)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:inset 0 0 18px rgba(25,227,255,.06)!important;padding:0 6px 0 16px}
+html body #micbar #cmd::before{content:">";font:700 15px var(--mono);color:var(--cy);margin-right:10px;text-shadow:0 0 8px var(--cy)}
+html body #micbar #cmd-input{flex:1;background:none!important;border:0!important;outline:0;color:#eaffff!important;font:500 14px var(--mono)!important;letter-spacing:.04em;box-shadow:none!important}
+html body #micbar #cmd-input::placeholder{color:var(--mut)}
+html body #micbar #cmd button{background:none!important;border:1px solid var(--line)!important;border-radius:0!important;color:var(--cy2)!important;
+  font:700 10px var(--mono)!important;letter-spacing:.25em;padding:8px 12px;box-shadow:none!important}
+
+/* side drawers in the same language */
+html body .drawer-card,html body #gal,html body #holo{border-radius:0!important;border-color:var(--line)!important;font-family:var(--mono)}
+html body .drawer-card h2{font:700 14px var(--mono);letter-spacing:.4em;color:#eaffff}
+html body #toast{border-radius:0!important;font-family:var(--mono);border:1px solid var(--line)!important;background:#021a22!important;color:var(--cy2)!important}
+
+/* scrollbars */
+html body ::-webkit-scrollbar{width:6px;height:6px}html body ::-webkit-scrollbar-thumb{background:rgba(25,227,255,.25);border-radius:0}
+
+@media (max-width:1250px){html body #v3grid{grid-template-columns:52px 280px minmax(0,1fr) 290px;gap:16px;padding:8px 18px 0}html body #micbar{padding:0 12%}}
+
+/* fixes after first preview */
+html body .v3 #core-label{transform:none!important;left:0!important;right:0!important;width:auto!important;bottom:4%!important;top:auto!important}
+html body .v3 .status-pills{position:absolute;right:330px;top:50%;transform:translateY(-50%)}
+html body #micbar canvas{filter:hue-rotate(-100deg) saturate(1.3)}
+html body .v3 .corelist li,html body .v3 .vis{font-size:12.5px!important;color:#9fd6e0!important}
+html body .v3 .panel h3 > span::before,html body .v3 .panel h3::before{background:none!important;box-shadow:none!important;border-color:var(--cy)!important}
+html body .v3 .panel::before{left:auto!important;bottom:auto!important;right:0!important;top:0!important;width:20px!important;height:20px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(225deg,var(--cy) 0 1.5px,transparent 1.5px)!important;content:""!important}
+html body .v3 .panel::after{right:auto!important;top:auto!important;left:0!important;bottom:0!important;width:20px!important;height:20px!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(45deg,var(--cy) 0 1.5px,transparent 1.5px)!important;content:""!important}
+html body .v3 .panel::before,html body .v3 .panel::after{transform:none!important;opacity:.9!important}

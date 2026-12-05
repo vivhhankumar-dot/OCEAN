@@ -1,0 +1,62 @@
+/* OCEAN v3 Face-Unlock screen — like the reference: clock left, scanning face ring centre, status + progress right */
+#lock{position:fixed!important;inset:0!important;z-index:100!important;display:block!important;overflow:hidden;color:#eaf6ff;font-family:'Segoe UI',sans-serif;
+  background:
+   radial-gradient(1100px 520px at 72% -18%,rgba(70,120,255,.55),rgba(40,60,160,.25) 45%,transparent 60%),
+   radial-gradient(900px 300px at 50% 100%,rgba(60,140,255,.35),transparent 70%),
+   linear-gradient(180deg,#050a1c 0%,#0a1233 55%,#060a1a 100%)!important}
+#lock.hidden{display:none!important}
+#lock::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 400' preserveAspectRatio='none'><path d='M0 260 L120 170 L210 215 L330 120 L430 200 L520 150 L640 230 L760 175 L880 240 L1000 160 L1120 210 L1240 120 L1360 190 L1480 150 L1600 220 L1600 400 L0 400Z' fill='%23101a44'/><path d='M0 300 L160 230 L300 270 L420 210 L560 280 L700 240 L860 300 L1000 245 L1160 290 L1300 230 L1460 280 L1600 250 L1600 400 L0 400Z' fill='%230b1333'/><path d='M0 330 L1600 330 L1600 400 L0 400Z' fill='%23070c22'/></svg>") center bottom/100% 100% no-repeat}
+#lock::after{content:"";position:absolute;left:5%;right:5%;bottom:16%;height:2px;background:linear-gradient(90deg,transparent,rgba(120,170,255,.6),transparent);filter:blur(1px)}
+/* brand + clock (left) */
+#lk-brand{position:absolute;left:4%;top:5%;display:flex;align-items:center;gap:14px;z-index:2}
+#lk-brand .flogo-svg{width:58px;height:48px}
+#lk-brand b{display:block;font:800 22px 'Segoe UI',sans-serif;letter-spacing:.16em;color:#fff}#lk-brand small{font-size:12px;color:#b8cdf5;letter-spacing:.06em}
+#lk-clock{position:absolute;left:7%;top:28%;z-index:2}
+#lk-time{font:300 76px 'Segoe UI',sans-serif;color:#fff;letter-spacing:.02em;text-shadow:0 0 24px rgba(120,170,255,.45)}
+#lk-time span{font-size:34px;margin-left:8px}
+#lk-date{font:400 22px 'Segoe UI',sans-serif;color:#d6e4ff;margin-top:-6px}
+#lk-clock::after{content:"";display:block;width:220px;height:2px;margin-top:18px;background:linear-gradient(90deg,#4ea8ff,transparent);box-shadow:0 0 8px #4ea8ff}
+/* face ring (centre) */
+#lock .lock-ring{position:absolute!important;left:50%;top:46%;transform:translate(-50%,-50%);width:min(44vh,420px)!important;height:min(44vh,420px)!important;
+  border-radius:50%!important;background-size:cover!important;background-position:center!important;border:0!important;z-index:2;
+  box-shadow:0 0 0 2px rgba(110,190,255,.55),0 0 0 14px rgba(40,120,255,.08),0 0 60px rgba(60,150,255,.55)!important;overflow:visible!important}
+#lock .lock-ring::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:3px solid transparent;
+  border-top-color:#59c2ff;border-right-color:rgba(89,194,255,.4);border-bottom-color:#8a6bff;animation:lkspin 6s linear infinite;filter:drop-shadow(0 0 8px #59c2ff)}
+#lock .lock-ring::after{content:"";position:absolute;left:8%;right:8%;height:3px;top:30%;background:linear-gradient(90deg,transparent,#7fe0ff,transparent);
+  box-shadow:0 0 18px #7fe0ff;animation:lkscan 2.4s ease-in-out infinite}
+@keyframes lkspin{to{transform:rotate(360deg)}}
+@keyframes lkscan{0%,100%{top:22%}50%{top:74%}}
+#lock-canvas{width:100%!important;height:100%!important;border-radius:50%}
+#lk-brackets{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(30vh,290px);height:min(30vh,290px);z-index:3;pointer-events:none;
+  background:linear-gradient(#59c2ff,#59c2ff) 0 0/34px 3px,linear-gradient(#59c2ff,#59c2ff) 0 0/3px 34px,
+   linear-gradient(#59c2ff,#59c2ff) 100% 0/34px 3px,linear-gradient(#59c2ff,#59c2ff) 100% 0/3px 34px,
+   linear-gradient(#59c2ff,#59c2ff) 0 100%/34px 3px,linear-gradient(#59c2ff,#59c2ff) 0 100%/3px 34px,
+   linear-gradient(#59c2ff,#59c2ff) 100% 100%/34px 3px,linear-gradient(#59c2ff,#59c2ff) 100% 100%/3px 34px;background-repeat:no-repeat;filter:drop-shadow(0 0 6px #59c2ff)}
+#lk-tag{position:absolute;left:50%;top:calc(46% + min(22vh,210px));transform:translate(-50%,-50%);z-index:3;padding:4px 22px;
+  font:700 18px 'Segoe UI',sans-serif;letter-spacing:.3em;color:#fff;background:rgba(10,20,50,.8);border:1px solid rgba(110,190,255,.6);border-radius:999px;box-shadow:0 0 18px rgba(60,150,255,.5)}
+#lk-pedestal{position:absolute;left:50%;top:calc(46% + min(26vh,250px));transform:translate(-50%,-50%);width:min(70vh,640px);height:60px;z-index:1;
+  border-radius:50%;border:2px solid rgba(90,180,255,.7);box-shadow:0 0 30px rgba(60,150,255,.7),inset 0 0 30px rgba(60,150,255,.5);animation:lkped 3s ease-in-out infinite}
+@keyframes lkped{50%{box-shadow:0 0 50px rgba(80,170,255,.95),inset 0 0 40px rgba(80,170,255,.7)}}
+/* status (right) */
+#lk-status{position:absolute;right:9%;top:28%;width:300px;text-align:center;z-index:2}
+#lk-status .ico{width:56px;height:56px;margin:0 auto 12px;display:grid;place-items:center;color:#e9f5ff;
+  background:linear-gradient(#cfe6ff,#cfe6ff) 0 0/14px 2px,linear-gradient(#cfe6ff,#cfe6ff) 0 0/2px 14px,linear-gradient(#cfe6ff,#cfe6ff) 100% 0/14px 2px,linear-gradient(#cfe6ff,#cfe6ff) 100% 0/2px 14px,
+   linear-gradient(#cfe6ff,#cfe6ff) 0 100%/14px 2px,linear-gradient(#cfe6ff,#cfe6ff) 0 100%/2px 14px,linear-gradient(#cfe6ff,#cfe6ff) 100% 100%/14px 2px,linear-gradient(#cfe6ff,#cfe6ff) 100% 100%/2px 14px;background-repeat:no-repeat}
+#lock .lock-title{position:static!important;font:600 34px 'Segoe UI',sans-serif!important;letter-spacing:0!important;color:#fff!important;margin:0!important}
+#lock .lock-sub{position:static!important;font:400 17px 'Segoe UI',sans-serif!important;color:#d6e4ff!important;margin:6px 0 16px!important}
+#lk-bar{height:16px;border-radius:999px;border:1px solid rgba(110,190,255,.6);padding:2px;background:rgba(10,20,50,.6)}
+#lk-bar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(90deg,#3fb3ff 0 8px,#1f7fe0 8px 11px);box-shadow:0 0 10px #3fb3ff;animation:lkbar 2.2s ease-in-out infinite}
+@keyframes lkbar{0%{width:8%}100%{width:100%}}
+#lock .lock-hint{position:static!important;margin-top:12px!important;font-size:13px!important;color:#9fb9e6!important}
+#lock .lock-btns{position:absolute!important;right:4%;bottom:6%;display:flex!important;gap:12px;z-index:3}
+#lock .lock-btns button,#lk-power,#lk-gear{width:56px;height:56px;border-radius:16px;border:1px solid rgba(110,190,255,.5);background:rgba(10,24,60,.75);color:#e9f5ff;
+  font-size:22px;cursor:pointer;box-shadow:0 0 16px rgba(60,150,255,.35);display:grid;place-items:center;padding:0}
+#lock .lock-btns #lock-retry{font-size:0}#lock .lock-btns #lock-retry::before{content:"⟳";font-size:24px}
+#lock .lock-btns #lock-pin{font-size:0}#lock .lock-btns #lock-pin::before{content:"⌨";font-size:24px}
+#lock #lock-pin-input{position:absolute!important;right:4%;bottom:calc(6% + 70px);width:220px;z-index:4;padding:10px 14px;border-radius:12px;border:1px solid rgba(110,190,255,.6);background:rgba(10,20,50,.9);color:#fff}
+
+/* 4 Dec 2026: smoother lock screen — one soft fade + scale, GPU-only properties */
+#lock{transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);will-change:opacity,transform}
+#lock.leaving{opacity:0;transform:scale(1.04)}
+#lock.ok{transition-duration:.35s}

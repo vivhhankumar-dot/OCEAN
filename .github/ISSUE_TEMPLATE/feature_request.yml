@@ -1,0 +1,19 @@
+name: ✨ Feature / new tool idea
+description: Something OCEAN should be able to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: say
+    attributes:
+      label: What would you say to OCEAN?
+      placeholder: '"Ocean, mere calendar mein kal 5 baje meeting daal do"'
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should happen?
+  - type: textarea
+    id: free
+    attributes:
+      label: Free / open-source way to do it (if you know one)

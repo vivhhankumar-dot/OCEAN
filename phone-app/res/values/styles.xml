@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><resources><color name="f_bg">#07020F</color><style name="FTheme" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/f_bg</item><item name="android:statusBarColor">@color/f_bg</item><item name="android:navigationBarColor">@color/f_bg</item></style></resources>

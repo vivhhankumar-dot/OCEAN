@@ -1,0 +1,30 @@
+# OCEAN runtime (Windows 10/11, Python 3.12). Versions are the ones OCEAN is tested with.
+google-genai==2.34.0          # Gemini API (voice brain, vision, writing)
+google-auth==2.63.1           # refreshes Google sign-in tokens (Gmail / Drive / YouTube)
+pywebview==6.2.1              # desktop HUD window (Edge WebView2)
+sounddevice==0.5.6            # microphone + speaker streaming
+miniaudio==1.73               # audio decoding
+numpy==2.5.5
+onnxruntime==1.32.0           # Voice ID speaker encoder (offline)
+mediapipe==1.2.3              # hand gestures + Face ID landmarks (offline)
+opencv-contrib-python==5.1.0.95
+vosk==0.3.45                  # optional offline wake word ("Ocean")
+edge-tts==7.3.1               # free neural voice for fallback mode
+pillow==12.3.0
+mss==10.2.0                   # screenshots / screen share
+PyAutoGUI==0.9.54             # mouse + keyboard control
+comtypes==1.5.0
+pycaw==20260927               # Windows volume
+screen_brightness_control==0.27.2
+psutil==7.2.2
+Send2Trash==2.2.0             # deletes go to the Recycle Bin
+requests==2.34.2
+certifi==2026.11.20
+websockets==15.0.1            # browser panel (Chrome DevTools Protocol) + remote
+python-docx==1.2.0            # Word
+python-pptx==1.0.2            # PowerPoint
+openpyxl==3.1.5               # Excel
+yt-dlp==2026.11.23            # learn from video links
+gradio_client==2.7.2          # free FLUX image / Wan video (Hugging Face Spaces)
+mcp==2.3.0                    # connectors (Model Context Protocol)
+browser-use==1.0.9            # web agent

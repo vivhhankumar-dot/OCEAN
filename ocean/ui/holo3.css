@@ -1,0 +1,91 @@
+/* OCEAN Hologram Mode (v3) — full-window studio like the reference: labelled tools left, stage + pedestal centre,
+   Object / Material / Effects inspector right, floating control dock at the bottom. Cyan hologram palette. */
+#holo{position:fixed!important;inset:8px!important;width:auto!important;z-index:40!important;padding:0!important;
+  display:grid!important;grid-template-columns:200px minmax(0,1fr) 330px;grid-template-rows:64px minmax(0,1fr);
+  grid-template-areas:"head head head" "left stage insp";gap:0!important;
+  background:radial-gradient(1100px 500px at 50% 95%,rgba(40,140,255,.22),transparent 65%),radial-gradient(800px 400px at 50% 0%,rgba(110,60,255,.18),transparent 60%),#040814!important;
+  border:1px solid rgba(90,190,255,.45)!important;border-radius:22px!important;box-shadow:0 0 50px rgba(40,150,255,.25)!important;overflow:hidden;animation:holoIn .35s ease both}
+@keyframes holoIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+#holo.hidden{display:none!important}
+#holo .holo-head{grid-area:head;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid rgba(90,190,255,.25);
+  background:linear-gradient(90deg,rgba(20,80,160,.35),transparent 60%)}
+#holo .holo-head::before{content:"OCEAN  v3.0";font:800 18px 'Segoe UI',sans-serif;letter-spacing:.14em;color:#fff;padding-right:16px;border-right:1px solid rgba(90,190,255,.35)}
+#holo .holo-title{font:700 17px 'Segoe UI',sans-serif;letter-spacing:.06em;color:#5fd3ff;text-shadow:0 0 12px rgba(80,200,255,.7)}
+#holo .holo-title::before{content:"⬡ ";color:#5fd3ff}
+#holo #holo-name{font:600 12px 'Segoe UI',sans-serif;color:#bfe9ff;letter-spacing:.08em;padding:4px 12px;border:1px solid rgba(90,190,255,.4);border-radius:999px;font-style:normal}
+#holo .x{margin-left:auto;background:none;border:1px solid rgba(90,190,255,.45);border-radius:10px;color:#dff4ff;width:36px;height:36px}
+#holo .holo-modes,#holo .holo-actions,#holo #holo-dims{display:none!important}
+/* left: labelled tools */
+#hx-left{grid-area:left;padding:16px 12px;display:flex;flex-direction:column}
+#hx-left #holo-tools{position:static!important;display:flex!important;flex-direction:column;gap:2px;padding:8px!important;width:auto!important;
+  background:rgba(8,22,48,.75)!important;border:1px solid rgba(90,190,255,.3)!important;border-radius:16px!important;transform:none!important}
+#hx-left #holo-tools i{display:block;height:1px;margin:6px 4px;background:rgba(90,190,255,.2)}
+#hx-left #holo-tools button{display:flex!important;align-items:center;gap:12px;width:100%!important;height:auto!important;padding:10px 12px!important;
+  background:none!important;border:1px solid transparent!important;border-radius:12px!important;color:#e6f5ff!important;font:500 14px 'Segoe UI',sans-serif!important;text-align:left}
+#hx-left #holo-tools button .ic{width:22px;text-align:center;font-size:17px}
+#hx-left #holo-tools button:hover{background:rgba(60,160,255,.12)!important}
+#hx-left #holo-tools button.on{background:linear-gradient(90deg,rgba(40,140,255,.45),rgba(40,140,255,.15))!important;border-color:#6fd0ff!important;box-shadow:0 0 14px rgba(60,170,255,.45)}
+#hx-left #holo-tools #hx-undo,#hx-left #holo-tools #hx-redo{display:none!important}
+/* stage */
+#holo-stage{grid-area:stage;position:relative;margin:0!important;border:0!important;border-radius:0!important;background:none!important}
+#holo-hint{color:#bfe9ff!important}
+/* bottom dock */
+#hx-dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;padding:10px 14px;border-radius:20px;
+  background:rgba(8,22,48,.8);border:1px solid rgba(90,190,255,.45);box-shadow:0 0 24px rgba(40,150,255,.35);z-index:5}
+#hx-dock button{width:52px;height:46px;border-radius:14px;border:1px solid rgba(90,190,255,.3);background:rgba(20,50,100,.5);color:#e6f5ff;font-size:20px;cursor:pointer}
+#hx-dock button:hover,#hx-dock button.on{background:linear-gradient(135deg,rgba(40,140,255,.7),rgba(30,80,200,.5));border-color:#8fdcff;box-shadow:0 0 12px rgba(80,190,255,.6)}
+/* right: inspector */
+#hx-insp{grid-area:insp;margin:16px 16px 16px 0;display:flex;flex-direction:column;gap:12px;min-height:0;padding:14px;border-radius:18px;
+  background:rgba(8,22,48,.75);border:1px solid rgba(90,190,255,.35)}
+.hx-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(4,12,30,.7)}
+.hx-tabs button{padding:9px 4px;border-radius:11px;border:0;background:none;color:#bfe1f5;font:600 13px 'Segoe UI',sans-serif;cursor:pointer}
+.hx-tabs button.on{background:linear-gradient(135deg,#1e8fff,#1a5fd0);color:#fff;box-shadow:0 0 14px rgba(40,150,255,.6)}
+.hx-pane{display:none;flex-direction:column;gap:12px;min-height:0;flex:1;overflow:auto}.hx-pane.on{display:flex}
+.hx-row{display:grid;grid-template-columns:96px repeat(3,1fr);gap:6px;align-items:center;font:500 13px 'Segoe UI',sans-serif;color:#e6f5ff}
+.hx-row label{display:flex;align-items:center;gap:7px}
+.hx-row input{width:100%;min-width:0;padding:7px 6px;border-radius:9px;border:1px solid rgba(90,190,255,.3);background:rgba(4,14,34,.8);color:#fff;font:12px Consolas,monospace;text-align:center}
+.hx-row input:focus{outline:none;border-color:#6fd0ff;box-shadow:0 0 8px rgba(80,190,255,.5)}
+.hx-sel{font:600 13px 'Segoe UI',sans-serif;color:#9fdcff;padding:6px 0;border-bottom:1px solid rgba(90,190,255,.2)}
+#hx-insp h4{margin:4px 0 0;font:700 11px Consolas,monospace;letter-spacing:.2em;color:#7fcfff}
+#holo-parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;overflow:auto;max-height:240px}
+#holo-parts li{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;font-size:13px;color:#e6f5ff;cursor:pointer;border:1px solid transparent}
+#holo-parts li:hover{background:rgba(60,160,255,.12)}#holo-parts li.sel{background:rgba(40,140,255,.28);border-color:rgba(120,210,255,.6)}
+#holo-parts li i{width:10px;height:10px;border-radius:50%;flex:none}#holo-parts li small{margin-left:auto;color:#7f9cb5;font-size:10px}
+#hx-insp .holo-bar{display:flex!important;flex-wrap:wrap;gap:6px;margin:0!important;justify-content:flex-start!important}
+#hx-insp .holo-bar button{background:rgba(20,50,100,.55)!important;border:1px solid rgba(90,190,255,.3)!important;color:#e6f5ff!important;
+  border-radius:10px!important;padding:7px 11px!important;font:600 12px 'Segoe UI',sans-serif!important}
+#hx-insp .holo-bar button.on{background:linear-gradient(135deg,#1e8fff,#1a5fd0)!important;border-color:#8fdcff!important}
+#hx-insp #holo-editbar button[data-color]{width:32px;height:32px;padding:0!important;font-size:20px!important}
+#holo.nosel #holo-editbar{opacity:.35;pointer-events:none}
+#hx-insp #holo-form{display:flex;gap:6px;margin-top:auto;padding:6px 6px 6px 12px;border-radius:14px;border:1px solid rgba(90,190,255,.45);background:rgba(4,14,34,.85)}
+#hx-insp #holo-input{flex:1;min-width:0;background:none;border:0;color:#fff;font:14px 'Segoe UI',sans-serif}
+#hx-insp #holo-form button{background:linear-gradient(135deg,#1e8fff,#1a5fd0);border:0;border-radius:10px;color:#fff;font:700 12px 'Segoe UI',sans-serif;padding:8px 14px}
+#holo-chips{display:flex;flex-wrap:wrap;gap:6px}
+#holo-chips button{background:none;border:1px dashed rgba(120,210,255,.5);color:#d9f2ff;border-radius:999px;padding:4px 11px;font:500 12px 'Segoe UI',sans-serif;cursor:pointer}
+
+#holo{z-index:500!important;isolation:isolate}#lock{z-index:900!important}
+/* --- sci-fi glass lights with motion (behind the model) --- */
+#holo-stage{overflow:hidden}
+#holo-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(ellipse 34% 9% at 50% 86%,rgba(120,220,255,.75),rgba(40,150,255,.25) 45%,transparent 70%),
+   conic-gradient(from 200deg at 50% 88%,transparent 0deg,rgba(80,190,255,.16) 10deg,transparent 24deg,rgba(140,110,255,.12) 40deg,transparent 56deg,rgba(80,190,255,.14) 300deg,transparent 320deg),
+   linear-gradient(0deg,rgba(40,140,255,.18),transparent 45%);
+  animation:beams 9s ease-in-out infinite alternate}
+@keyframes beams{0%{filter:hue-rotate(0deg) brightness(.9)}100%{filter:hue-rotate(28deg) brightness(1.15)}}
+#holo-stage::after{content:"";position:absolute;left:-40%;top:0;bottom:0;width:30%;pointer-events:none;z-index:3;
+  background:linear-gradient(100deg,transparent,rgba(180,230,255,.08) 40%,rgba(255,255,255,.14) 50%,rgba(180,230,255,.08) 60%,transparent);
+  animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-40%}100%{left:120%}}
+#holo-canvas{position:relative;z-index:1}
+#hx-pedestal{position:absolute;left:50%;bottom:9%;width:46%;aspect-ratio:5/1;transform:translateX(-50%);pointer-events:none;z-index:0;border-radius:50%;
+  border:2px solid rgba(110,210,255,.75);box-shadow:0 0 30px rgba(60,170,255,.8),inset 0 0 30px rgba(60,170,255,.6);animation:pedglow 3s ease-in-out infinite}
+#hx-pedestal::before,#hx-pedestal::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1.5px dashed rgba(140,220,255,.7);animation:pedspin 14s linear infinite}
+#hx-pedestal::after{inset:-16%;border:1px solid rgba(120,160,255,.35);animation-duration:22s;animation-direction:reverse}
+@keyframes pedglow{50%{box-shadow:0 0 50px rgba(80,190,255,1),inset 0 0 40px rgba(80,190,255,.85)}}
+@keyframes pedspin{to{transform:rotate(360deg)}}
+#hx-sidelight{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 8% 40%,rgba(120,90,255,.22),transparent 25%),radial-gradient(circle at 92% 40%,rgba(60,170,255,.22),transparent 25%);animation:beams 6s ease-in-out infinite alternate-reverse}
+
+#hx-pedestal{bottom:21%!important;width:52%!important}
+#holo-stage::before{background:radial-gradient(ellipse 30% 8% at 50% 77%,rgba(140,230,255,.85),rgba(40,150,255,.3) 45%,transparent 70%),conic-gradient(from 200deg at 50% 79%,transparent 0deg,rgba(80,190,255,.26) 10deg,transparent 24deg,rgba(140,110,255,.2) 40deg,transparent 56deg,rgba(80,190,255,.24) 300deg,transparent 320deg),linear-gradient(0deg,rgba(40,140,255,.2),transparent 50%)!important}
