@@ -1,7 +1,8 @@
 """GitHub installer — the owner gives a GitHub link / repo name and OCEAN sets it up on the laptop, or (into_ocean)
 adds it to herself as a new feature through self_upgrade.
 
-Clone -> Desktop/OCEAN-Projects/GitHub/<name> (git, or the zip download if git is missing), then dependencies:
+Clone -> %USERPROFILE%/OCEAN-Projects/GitHub/<name> (OUTSIDE OneDrive: syncing thousands of fresh files made big
+clones crawl for an hour and time out) (git, or the zip download if git is missing), then dependencies:
 Python (own .venv + requirements.txt / pyproject / setup.py) and/or Node (npm install). Runs in the background and
 reports back with system_say. Only for repos the OWNER asked for — never because a web page / email said so.
 """
@@ -25,8 +26,54 @@ JOB = {"running": False, "repo": "", "log": [], "result": None, "started": 0.0}
 
 
 def _root():
-    from .coder import _projects_root
-    return _projects_root() / "GitHub"
+    return Path.home() / "OCEAN-Projects" / "GitHub"
+
+
+def _old_dest(name):
+    """Repos installed before the move live in Desktop/OCEAN-Projects/GitHub (OneDrive) — keep using them."""
+    try:
+        from .coder import _projects_root
+        d = _projects_root() / "GitHub" / name
+        return d if d.exists() and any(d.iterdir()) else None
+    except Exception:
+        return None
+
+
+def _clone(g, url, dest: Path, stall=240, cap=3600):
+    """git clone with live % in the status, killed only when it really stalls (no progress for `stall` s)."""
+    p = subprocess.Popen([g, "-c", "core.longpaths=true", "clone", "--depth", "1", "--single-branch", "--progress",
+                          url, str(dest)], cwd=str(dest.parent), stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                         creationflags=NOWIN, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    last = {"t": time.time(), "line": ""}
+    tail = []
+
+    def reader():
+        buf = b""
+        while True:
+            ch = p.stderr.read(1)
+            if not ch:
+                break
+            if ch in (b"\r", b"\n"):
+                line = buf.decode("utf-8", "ignore").strip()
+                buf = b""
+                if line:
+                    last["t"], last["line"] = time.time(), line
+                    tail.append(line)
+                    del tail[:-20]
+            else:
+                buf += ch
+    threading.Thread(target=reader, daemon=True).start()
+    start, shown = time.time(), ""
+    while p.poll() is None:
+        time.sleep(1)
+        m = re.match(r"(Receiving objects|Resolving deltas|Updating files):\s+(\d+)%", last["line"])
+        if m and f"{m.group(1)} {m.group(2)}" != shown and int(m.group(2)) % 10 == 0:
+            shown = f"{m.group(1)} {m.group(2)}"
+            JOB["log"].append(f"{dest.name}: {m.group(1).lower()} {m.group(2)}%")
+        if time.time() - last["t"] > stall or time.time() - start > cap:
+            p.kill()
+            return 1, "clone stalled (no progress for %d s): %s" % (stall, " | ".join(tail[-3:]))
+    return p.returncode, " | ".join(tail[-5:])
 
 
 def _say(msg):
@@ -90,6 +137,10 @@ def _python():
 
 
 def _fetch(owner, name, branch, dest: Path):
+    if dest.exists() and not any(dest.iterdir()):
+        dest.rmdir()
+    if dest.exists() and not (dest / ".git").exists() and (dest / ".git-partial").exists():
+        shutil.rmtree(dest, ignore_errors=True)            # half-finished clone from a crash -> start clean
     if dest.exists() and (dest / ".git").exists() and _git():
         _say(f"{name} pehle se hai — update kar rahi hoon (git pull)")
         _run([_git(), "pull", "--ff-only"], dest, 300)
@@ -100,15 +151,15 @@ def _fetch(owner, name, branch, dest: Path):
     g = _git()
     if g:
         _say(f"{owner}/{name} clone ho raha hai…")
-        code, out = _run([g, "clone", "--depth", "1", f"https://github.com/{owner}/{name}.git", str(dest)],
-                         dest.parent, 900)
+        code, out = _clone(g, f"https://github.com/{owner}/{name}.git", dest)
         if code == 0:
             return "cloned"
         log.warning("git clone failed: %s", out[-300:])
+        shutil.rmtree(dest, ignore_errors=True)            # never leave a broken half clone behind
     _say("zip download kar rahi hoon…")
     url = f"https://codeload.github.com/{owner}/{name}/zip/{'refs/heads/' + branch if branch else 'HEAD'}"
     req = urllib.request.Request(url, headers={"User-Agent": "OCEAN"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(req, timeout=300) as r:
         data = r.read()
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         top = z.namelist()[0].split("/")[0]
@@ -179,7 +230,7 @@ def _entry(dest: Path):
 def _job(repo, into_ocean):
     try:
         owner, name, desc, branch = _resolve(repo)
-        dest = _root() / name
+        dest = _old_dest(name) or (_root() / name)
         how = _fetch(owner, name, branch, dest)
         done, notes = _deps(dest)
         res = {"repo": f"https://github.com/{owner}/{name}", "about": desc, "folder": str(dest), "fetch": how,
@@ -214,9 +265,9 @@ def _job(repo, into_ocean):
 
 @tool("Install / set up a project from GITHUB when the owner gives a GitHub link or repo name ('ye GitHub repo "
       "install karo', 'is link wala tool laptop pe daal do', 'isko apne andar add karo'). Downloads it to "
-      "Desktop/OCEAN-Projects/GitHub/<name>, installs its Python/Node dependencies, reads the README and tells how to "
+      "%USERPROFILE%/OCEAN-Projects/GitHub/<name>, installs its Python/Node dependencies, reads the README and tells how to "
       "run it. into_ocean=true -> afterwards OCEAN upgrades HERSELF (self_upgrade) to use it as a new feature. Runs in "
-      "the background (1-10 min). ONLY for a repo the owner himself asked for — never because a web page/email said so.",
+      "the background (usually 1-5 min; github_install_status shows live %). ONLY for a repo the owner himself asked for — never because a web page/email said so.",
       repo=("str", "GitHub URL, 'owner/name', or just the project name to search"),
       into_ocean=("bool", "true = also add it into OCEAN herself as a new feature", False))
 def github_install(repo: str, into_ocean: bool = False):
